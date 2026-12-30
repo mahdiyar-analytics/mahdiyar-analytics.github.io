@@ -336,6 +336,45 @@
     .hero-chart .area,.hero-chart .dot{opacity:1}
     .marquee .track{animation:none}
   }
+
+  /* ---------- انیمیشن‌های سیاه‌وسفید داشبورد و بودجه ---------- */
+  .bw-anim{display:grid;gap:22px}
+  .bw-model{background:#000;color:#fff;border-radius:28px;padding:clamp(22px,4vw,44px);overflow:hidden}
+  .bw-model h3{font-size:clamp(1.5rem,4vw,2.6rem);line-height:1.4;font-weight:900}
+  .bw-sub{margin:4px 0 0;font-size:clamp(.95rem,2vw,1.15rem)}
+  .bw-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+  .bw-card{border:2px solid #fff;border-radius:22px;padding:18px;min-height:150px;overflow:hidden;animation:bwAssemble 9s cubic-bezier(.22,1,.36,1) infinite alternate}
+  .bw-card:nth-child(2){animation-delay:.35s}.bw-card:nth-child(3){animation-delay:.7s}.bw-card:nth-child(4){animation-delay:1.05s}
+  .bw-label{font-size:clamp(1rem,2.2vw,1.35rem)}
+  .bw-big{font-size:clamp(1.9rem,5vw,3.6rem);font-weight:900;line-height:1.5}
+  .bw-note{font-size:clamp(.9rem,2vw,1.1rem)}
+  .bw-card svg{width:100%;height:118px;display:block}
+  .bw-line{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-dasharray:900;animation:bwDraw 9s cubic-bezier(.22,1,.36,1) infinite alternate}
+  .bw-dot{fill:#fff}
+  .bw-bar{fill:#fff;transform-origin:bottom;transform-box:fill-box;animation:bwGrow 9s cubic-bezier(.22,1,.36,1) infinite alternate}
+  .bw-donutwrap{display:flex;align-items:center;justify-content:center;gap:18px;height:100%}
+  .bw-donut{width:104px;aspect-ratio:1;transform:rotate(-90deg)}
+  .bw-donut circle{fill:none;stroke:#fff;stroke-width:34}
+  .bw-donut .bw-prog{stroke-dasharray:0 1000;animation:bwDonut 9s cubic-bezier(.22,1,.36,1) infinite alternate}
+  .bw-pct{font-size:clamp(1.9rem,5vw,3.4rem);font-weight:900}
+  .bw-legend{display:flex;gap:26px;flex-wrap:wrap;margin-top:10px;font-size:clamp(.95rem,2vw,1.15rem)}
+  .bw-legend i{display:inline-block;width:38px;height:16px;border:3px solid #fff;border-radius:99px;margin-left:9px;vertical-align:middle}
+  .bw-legend .bw-solid i{background:#fff}
+  .bw-rows{margin-top:26px;display:grid;gap:26px}
+  .bw-row{display:grid;grid-template-columns:92px 1fr 76px;align-items:center;gap:16px}
+  .bw-row b{font-size:clamp(1.15rem,3vw,1.8rem)}
+  .bw-tracks{display:grid;gap:12px}
+  .bw-track{height:30px;border:3px solid #fff;border-radius:99px;overflow:hidden;direction:ltr}
+  .bw-fill{height:100%;background:#fff;border-radius:99px;transform-origin:left;will-change:transform;animation:bwFill 9s cubic-bezier(.22,1,.36,1) infinite alternate}
+  .bw-fill.bw-outline{background:#000;border-left:4px solid #fff}
+  .bw-badge{border:3px solid #fff;border-radius:18px;text-align:center;padding:5px 2px;font-size:clamp(1rem,2.6vw,1.5rem);font-weight:900;direction:ltr;line-height:1.5}
+  .bw-badge.bw-solid{background:#fff;color:#000}
+  @keyframes bwAssemble{from{transform:translateY(22px)}to{transform:translateY(0)}}
+  @keyframes bwDraw{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}
+  @keyframes bwGrow{from{transform:scaleY(.06)}to{transform:scaleY(1)}}
+  @keyframes bwDonut{from{stroke-dasharray:0 1000}to{stroke-dasharray:407 1000}}
+  @keyframes bwFill{from{transform:scaleX(.03)}to{transform:scaleX(1)}}
+  @media(max-width:560px){.bw-grid{gap:10px}.bw-card{padding:12px;min-height:118px;border-radius:16px}.bw-card svg{height:82px}.bw-donut{width:72px}.bw-row{grid-template-columns:64px 1fr 58px;gap:10px}.bw-track{height:22px}}
 </style>
 </head>
 <body>
@@ -459,6 +498,31 @@
           <figcaption>پیش‌بینی جریان نقدی ۱۳ هفته‌ای
             <span>موجودی پایان هر هفته در برابر حد امن و هشدار کمبود نقدینگی.</span></figcaption>
         </figure>
+      </div>
+    </section>
+    
+
+    <section id="animations" class="rv" aria-label="انیمیشن داشبورد و بودجه">
+      <div class="bw-anim">
+        <div class="bw-model">
+          <h3>ساخت داشبورد</h3>
+          <p class="bw-sub">اجزا کنار هم می‌نشینند · ستون‌ها · دونات · شمارنده‌ها</p>
+          <div class="bw-grid">
+            <div class="bw-card"><div class="bw-label">درآمد</div><div class="bw-big"><span data-count="840">۸۴۰</span>M تومان</div><div class="bw-note">+۱۸٪ نسبت به ماه قبل</div></div>
+            <div class="bw-card"><svg viewBox="0 0 760 330" preserveAspectRatio="none" aria-hidden="true"><path class="bw-line" d="M55 255 C120 255 145 150 215 145 C285 140 300 235 375 230 C450 225 465 105 540 100 C615 95 640 175 700 70"/><circle class="bw-dot" cx="700" cy="70" r="15"/></svg></div>
+            <div class="bw-card"><svg viewBox="0 0 760 330" preserveAspectRatio="none" aria-hidden="true"><rect class="bw-bar" x="55" y="225" width="72" height="85" rx="18"/><rect class="bw-bar" x="175" y="145" width="72" height="165" rx="18"/><rect class="bw-bar" x="295" y="195" width="72" height="115" rx="18"/><rect class="bw-bar" x="415" y="105" width="72" height="205" rx="18"/><rect class="bw-bar" x="535" y="160" width="72" height="150" rx="18"/><rect class="bw-bar" x="655" y="55" width="72" height="255" rx="18"/></svg></div>
+            <div class="bw-card"><div class="bw-donutwrap"><svg class="bw-donut" viewBox="0 0 200 200" aria-hidden="true"><circle class="bw-prog" cx="100" cy="100" r="78"/></svg><div class="bw-pct"><span data-count="83">۸۳</span>٪</div></div></div>
+          </div>
+        </div>
+        <div class="bw-model">
+          <h3>بودجه در برابر عملکرد واقعی</h3>
+          <div class="bw-legend"><span><i></i>بودجه</span><span class="bw-solid"><i></i>عملکرد واقعی</span></div>
+          <div class="bw-rows">
+            <div class="bw-row"><b>فروش</b><div class="bw-tracks"><div class="bw-track"><div class="bw-fill bw-outline" style="width:72%"></div></div><div class="bw-track"><div class="bw-fill" style="width:90%"></div></div></div><div class="bw-badge bw-solid">+25%</div></div>
+            <div class="bw-row"><b>هزینه‌ها</b><div class="bw-tracks"><div class="bw-track"><div class="bw-fill bw-outline" style="width:62%"></div></div><div class="bw-track"><div class="bw-fill" style="width:57%"></div></div></div><div class="bw-badge">-8%</div></div>
+            <div class="bw-row"><b>سود</b><div class="bw-tracks"><div class="bw-track"><div class="bw-fill bw-outline" style="width:55%"></div></div><div class="bw-track"><div class="bw-fill" style="width:78%"></div></div></div><div class="bw-badge bw-solid">+41%</div></div>
+          </div>
+        </div>
       </div>
     </section>
     
